@@ -14,6 +14,8 @@ The desktop sidebar saves hidden rows on this device (`web/sidehide.ts`). Settin
 
 When a new chat is refused, the selection waits for recovery and the composer returns with its draft and error. This keeps a neighboring chat from opening and being marked as read (#5368).
 
+In the phone layout, the open chat's reply row leaves the outline and focus ring to the rounded text field.
+
 On the web and in the desktop app, opening a page in the local browser from chat adds a new tab to the right panel and selects it. Opening the same link again adds another tab with its own page state. Picking a page from inside a Local browser tab opens it in that tab.
 
 Dialog key handlers pass an element inside their dialog to `keyAway` in `web/surface.tsx`. Only the front dialog handles the key. With Settings beside the chat, open Add a provider from ⌘K, press ⌘K again, then Esc. The palette closes and focus returns to the provider search. Settings sections still call `keyAway()` without an element.
