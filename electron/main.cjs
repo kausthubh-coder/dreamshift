@@ -2850,6 +2850,26 @@ async function removeSavedServer(id, { signOut = false, removed = false } = {}) 
   if (r.switched) {
     leaving = true;
     await stopAllWatchers();
+  }
+  if (!signOut && !removed && r.storageOrigin) {
+    try {
+      if (r.switched) {
+        // The page can save a draft on pagehide. Let it leave before clearing its storage.
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        stopPageWatch();
+        await win?.loadURL('about:blank');
+      }
+      // Cookies are shared across ports on the same host.
+      await session.defaultSession.clearStorageData({
+        origin: r.storageOrigin,
+        storages: ['localstorage', 'indexdb', 'cachestorage', 'serviceworkers', 'filesystem'],
+      });
+    } catch (err) {
+      console.log('[servers] could not clear page storage:', err?.message || err);
+    }
+  }
+  if (r.switched) {
     restart();
     return true;
   }

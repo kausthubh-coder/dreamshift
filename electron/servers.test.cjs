@@ -139,3 +139,18 @@ test('server.json: a created server keeps its cloud entry only while it is the s
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('removing the last saved entry at an origin gives its page storage address', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'td-servers-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'server.json');
+  const proxy = 'http://127.0.0.1:41234';
+  server.write(file, 'http://127.0.0.1:41235');
+  server.write(file, proxy);
+  server.writeMesh(file, NET);
+
+  const shared = server.removeSaved(file, proxy);
+  const last = server.removeSaved(file, 'net:192.0.2.10');
+  assert.equal(last.storageOrigin, proxy);
+  assert.equal(shared.storageOrigin, null);
+});
