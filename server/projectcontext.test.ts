@@ -53,6 +53,15 @@ test('project history puts the summary first and searches only visible conversat
   assert.equal(projectChatText(task, sneaky).match(/<\/reference>/g)?.length, 1);
 });
 
+test('read_chat says how many older messages it left out and whether it cut any', () => {
+  const task = { id: 'notes', title: 'Release notes', brief: '' };
+  const events = ['Other topic', 'Older release', ...Array(5).fill(`Release ${'x'.repeat(2300)}`)]
+    .map((text, i) => ({ id: String(i), at: i, kind: 'assistant' as const, text }));
+  assert.match(projectChatText(task, events), /\nomissions="\[… 3 older messages left out\. Some messages cut\.\]">\n/);
+  assert.match(projectChatText(task, events, 'release'), /\[… 2 older matches left out\. Some messages cut\.\]/);
+  assert.doesNotMatch(projectChatText(task, [events[1]]), /omissions=/);
+});
+
 test('the agent tools and project page endpoint enforce membership', async () => {
   const { mkdtempSync, mkdirSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
