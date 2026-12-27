@@ -84,12 +84,14 @@ test('runGate: a TASKDESK_SKIP line survives a log longer than the output limit'
 
 test('a due run whose gate says skip starts no turn and shows nothing', async () => {
   const t = store.createTask({ prompt: 'x', cwd: dir, model: 'opus', title: 'Security watch' });
-  store.updateTask(t.id, { status: 'input', pending: null, workflow: { jobs: [{ id: 'j', cron: '0 * * * *', prompt: 'check', nextRunAt: Date.now() - 1000, gate: 'exit 1', fresh: true }] } });
+  const tz = 'America/Los_Angeles';
+  store.updateTask(t.id, { status: 'input', pending: null, workflow: { jobs: [{ id: 'j', cron: '0 * * * *', prompt: 'check', nextRunAt: Date.now() - 1000, tz, gate: 'printf "%s" "$TZ" > gate-zone; exit 1', fresh: true }] } });
   const before = store.getEvents(t.id).length;
   tick();
   for (let i = 0; i < 50 && !store.getTask(t.id)?.workflow?.jobs[0].lastCheckAt; i++) await new Promise((res) => setTimeout(res, 50));
   const job = store.getTask(t.id)?.workflow?.jobs[0];
   assert.equal(job?.skips, 1);
+  assert.equal(fs.readFileSync(path.join(dir, 'gate-zone'), 'utf8'), tz);
   assert.ok(job?.lastCheckAt);
   assert.ok(!job?.lastRunAt);
   assert.ok(job!.nextRunAt > Date.now());
