@@ -1,0 +1,4 @@
+/* Later on a phone: the name takes the row's width and wraps, its time goes on the line under it. */
+.phone .tp-row:has(.tp-act) .tp-main { flex-wrap: wrap; row-gap: 2px; }
+.phone .tp-row:has(.tp-act) .tp-title { white-space: normal; overflow-wrap: anywhere; }
+.phone .tp-row:has(.tp-act) .tp-when { flex-basis: 100%; padding: 0 0 0 42px; }
