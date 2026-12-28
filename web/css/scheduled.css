@@ -53,6 +53,10 @@
 .sch-acts .icon-btn svg { width: 16px; height: 16px; }
 .sch-anchor { position: absolute; inset: 0; pointer-events: none; }
 @container sched (max-width: 560px) {
-  .sch-cols { grid-template-columns: minmax(0, 1fr) 96px 76px; column-gap: 8px; }
-  .sch-sched { display: none; }
+  /* A narrow list: the whole job name on its own line, the next and last run under it. */
+  .sch-head, .sch-sched { display: none; }
+  .sch-cols { grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; }
+  .sch-job { grid-column: 1 / -1; align-items: flex-start; }
+  .sch-job .tp-title { white-space: normal; overflow-wrap: anywhere; }
+  .sch-next { padding-left: 24px; }
 }
