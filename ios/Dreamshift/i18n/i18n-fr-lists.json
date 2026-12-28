@@ -521,6 +521,7 @@
   "Scheduled": "Planifiées",
   "Ended Bots": "Bots terminés",
   "New Bot": "Nouveau Bot",
+  "A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.": "Un Bot est un équipier doté d’une mission permanente : il se réveille de lui-même et ne vous sollicite qu’en cas de besoin.",
   "No Bots yet. Start one with New Bot.": "Aucun Bot pour l’instant. Lancez-en un avec Nouveau Bot.",
   "Make this chat a Bot. Its job: ": "Transformer cette discussion en Bot. Sa mission : ",
   "Whose to-dos": "Les tâches de qui",

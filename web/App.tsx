@@ -9022,6 +9022,7 @@ export function App() {
           ) : botsMode && !query.trim() ? (
             activeBotTasks.length + fixedBotTasks.length === 0 ? (
               <div className="side-bots-empty">
+                <p className="side-bots-what">{tr("A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.")}</p>
                 <Button
                   variant="ghost"
                   size={phone ? "md" : "sm"}

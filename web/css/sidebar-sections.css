@@ -58,7 +58,9 @@
 .srow-pin.danger { color: var(--danger); }
 /* New Folder button: sits right below the last chat or Bot in the list flow (never overlays scrolled rows) */
 .side-new-folder-wrap { padding: 6px 0 2px; }
-.side-bots-empty { display: flex; padding: 6px 2px 4px; }
+.side-bots-empty { display: flex; flex-direction: column; gap: 10px; padding: 6px 2px 4px; }
+.side-bots-what { margin: 0; padding-inline: 8px; font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-muted); }
+.phone .side-bots-what { font-size: var(--fs-base); }
 .side-bots-btn.btn { height: 26px; width: 100%; min-width: 0; gap: 5px; padding-inline: 8px; border: 1.5px dashed var(--line-soft); border-radius: var(--radius-sm); font-size: var(--fs-xs); color: var(--ink-muted); background: transparent; transition: border-color 200ms, color 200ms, background 200ms, transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1.05); }
 .phone .side-new-folder-wrap { padding: 8px 0 4px; }
 .phone .side-new-folder-btn.btn { height: 44px; font-size: var(--fs-md); background: transparent; }

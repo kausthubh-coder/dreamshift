@@ -828,6 +828,7 @@ export const DE_APP: Record<string, string> = {
   'Back to Bots': 'Zurück zu den Bots',
   'New chat': 'Neuer Chat',
   'New Bot': 'Neuer Bot',
+  'A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.': 'Ein Bot ist ein Teammitglied mit einer festen Aufgabe: er wacht von selbst auf und fragt dich nur, wenn er muss.',
   'Manage Bots': 'Bots verwalten',
   'No active Bots yet.': 'Noch keine aktiven Bots.',
   'No chat here matches “{q}”.': 'Kein Chat hier passt zu „{q}“.',
