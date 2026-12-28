@@ -114,8 +114,6 @@
 }
 .phone .bot-chat-head .chat-actions > .head-compact, .phone .bot-chat-head > .chat-title { display: none; }
 .phone .bot-chat-head .bot-title-toggle { height: 38px; max-width: min(240px, 100cqw - 96px); }
-/* Reserve a second action on each side so the title stays centered when the browser is available. */
-.phone .bot-chat-head:has(.chat-actions > .phone-only) .bot-title-toggle { max-width: min(240px, 100cqw - 188px); }
 .rim { pointer-events: all; overflow: visible; }
 .rim-gaze, .rim[data-looking] .rim-eyes { display:none; }
 .rim[data-looking] .rim-gaze { display:block; transform:translate(var(--look-x),var(--look-y)); }

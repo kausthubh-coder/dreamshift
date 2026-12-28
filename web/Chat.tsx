@@ -3300,11 +3300,6 @@ export const Chat = memo(function Chat(props: {
               <span className="setup-head-count">{props.setupDone ?? 0}/{props.setupTotal}</span>
             </Button>
           )}
-          {props.onServerBrowser && (
-            <IconButton className="phone-only" onClick={props.onServerBrowser} label={tr("Server browser")}>
-              <I.server />
-            </IconButton>
-          )}
           {/* Later and Archive stay one click away when the quick actions are hidden (a narrow header, a phone): an idle
               task always offers Archive, whatever its last message was (docs/cards.md). */}
           {laterArchive("head-compact")}
@@ -3312,10 +3307,10 @@ export const Chat = memo(function Chat(props: {
           <div className="head-quick">
             {laterArchive("")}
           </div>
-          {/* Details and the side panel take turns in the right column: both buttons always show (also in a narrow header). */}
-          <div className={`panel-toggles${props.onBotDetails ? "" : " normal-details-toggles"}`}>
+          {/* Details and the side panel take turns in the right column: both buttons always show (also in a narrow header).
+              On a phone they are in the ⋯ menu, so the chat's name has room. */}
+          <div className="panel-toggles">
             <IconButton
-              className="chat-details-toggle"
               on={!!props.panelOpen}
               onClick={props.onTogglePanel}
               tip={tr("Details panel · ⌘\\")}
@@ -3336,6 +3331,13 @@ export const Chat = memo(function Chat(props: {
           </div>
           <HeadMenu
             items={[
+              ...(props.onBack && props.onServerBrowser ? [{ icon: I.server, label: tr("Server browser"), run: props.onServerBrowser }] : []),
+              ...(props.onBack && !props.onBotDetails
+                ? [
+                    { icon: I.panel, label: tr("Details panel"), run: props.onTogglePanel },
+                    ...(props.onToggleSidePanel ? [{ icon: I.sidePanel, label: tr("Side panel"), run: props.onToggleSidePanel }] : []),
+                  ]
+                : []),
               ...(graph.goal ? [{
                 icon: I.gauge,
                 label: graph.hidden ? tr("Show graph") : tr("Hide graph"),
