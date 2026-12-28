@@ -367,7 +367,7 @@ function DockAsk({ p, ask }: { p: DockProps; ask: AskEv }) {
                     {/* design-lint: allow the same option row as every card's (dock-opt) */}
                     <button
                       type="button"
-                      className={`dock-opt${k === 0 && cmds === 0 && !ask.browser ? " first" : ""}`}
+                      className={`dock-opt${!multi && k === 0 && cmds === 0 && !ask.browser ? " first" : ""}`}
                       onClick={() => pick(cmds + k)}
                       data-hint={on && cmds + k < 9 ? "option" : undefined}
                       data-hint-key={String(cmds + k + 1)}

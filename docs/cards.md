@@ -234,7 +234,8 @@ On the iPhone, the one place in a chat that needs the person: pinned between the
 - **Options are single choice** unless the card has `multi: true`. A click or the number key (1–9, web) sends at once.
   The first option is the recommendation: drawn dark (the iPhone app adds a small "Recommended" tag when the label does
   not say so already; the web shows its ⌘↵ key instead). A "?" next to each option explains it; checkboxes only with `multi`. ⌘↵ (Ctrl+↵) on the web takes it
-  (the ticked ones on a `multi` card) and the option shows that key; the same for a done card's first next step. Not on
+  (the ticked ones on a `multi` card) and the option shows that key. On a `multi` card no option is dark, because dark
+  next to checkboxes reads as picked; the same for a done card's first next step. Not on
   a passkey card, a card with `fields` or pages (there ⌘↵ sends those), nor while the reply box holds text.
 - **Option + note** (off: a pick never takes the reply box's text; it stays until it is sent or deleted. The server still reads `note`): when the reply box had text, the options read "EU + note"; a click sends `{ text: reply, note }`
   and empties the box. Without text a click sends the reply alone.
