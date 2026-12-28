@@ -9829,7 +9829,7 @@ export function App() {
         />
       )}
       {reconnect && <ReconnectBanner key={reconnect.since} state={reconnect} onRetry={() => retryNowRef.current()} />}
-      {!inPractice() && <KeyHint below={!!toast} />}
+      {!inPractice() && <KeyHint />}
       <RecordingPill onOpen={chromeOn.recording} />
       <Peek
         tasks={filterTasks(tasks, who)}

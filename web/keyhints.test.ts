@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { HINTS, LIMITS, OFF_KEY, isHintId, onKey, onMouse, readState } from './keyhints.ts';
 
 const mem = () => {
@@ -110,4 +111,13 @@ test('first-time hints: once each, never after the key was used', async () => {
   assert.equal(onFirst(s, 'archive', 3), false);
   m.set('keyHints', '0');
   assert.equal(onFirst({ getItem: (k: string) => (k === 'keyHints' ? '0' : null), setItem: () => {} }, 'archive', 4), false);
+});
+
+test('the hint sits in the space above the reply box: it fits in the bottom padding of the chat, over no message', () => {
+  const css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');
+  const anchored = /position-anchor: --chat-foot;[^}]*margin-bottom: (\d+)px/.exec(css);
+  assert.ok(anchored);
+  const height = Number(/\.key-hint \{[^}]*min-height: (\d+)px/.exec(css)?.[1]);
+  const room = Number(/\.chat-body \{[^}]*padding: 24px var\(--chat-gutter\) (\d+)px/.exec(css)?.[1]);
+  assert.ok(height + Number(anchored[1]) <= room);
 });
