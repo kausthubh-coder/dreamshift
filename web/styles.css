@@ -337,11 +337,12 @@ button > svg, .icon-btn svg, .rowact svg { display: block; flex: none; }
 /* Clicks go through the toast's text to what lies under it (a tall card's options); only its buttons take clicks. */
 .toast { pointer-events: none; }
 .toast button { pointer-events: auto; }
-/* Shortcut hint (KeyHint.tsx): smaller and quieter than the toast, in its place; below it while a toast shows. */
-.key-hint { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 8px); transform: translateX(-50%); z-index: calc(var(--z-toast) - 1); pointer-events: none; display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 2px 10px; min-height: 22px; border-radius: 12px; background: color-mix(in srgb, var(--pill-bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: color-mix(in srgb, var(--pill-ink) 85%, transparent); font-size: var(--fs-xs); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); animation: key-hint 2.6s ease-out forwards; }
+/* Shortcut hint (KeyHint.tsx): smaller and quieter than the toast, right above the reply box. 22 px high and 4 px off
+   it, so it fits in the chat's bottom padding and covers no message or card. */
+.key-hint { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translateX(-50%); z-index: calc(var(--z-toast) - 1); pointer-events: none; display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 2px 10px; min-height: 22px; border-radius: 12px; background: color-mix(in srgb, var(--pill-bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: color-mix(in srgb, var(--pill-ink) 85%, transparent); font-size: var(--fs-xs); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); animation: key-hint 2.6s ease-out forwards; }
 .key-hint kbd { font: inherit; font-size: var(--fs-2xs); font-weight: 600; color: var(--pill-ink); background: transparent; min-width: 0; height: auto; line-height: 1.4; border: 1px solid color-mix(in srgb, var(--pill-ink) 35%, transparent); border-radius: var(--radius-2xs); padding: 0 4px; }
-.key-hint.below { margin-top: 30px; }
-@supports (position-anchor: --a) { .key-hint { position-anchor: --chat-head; left: anchor(center, 50%); top: anchor(bottom, calc(env(safe-area-inset-top) + 2px)); margin-top: 8px; } .key-hint.below { margin-top: 38px; } }
+.center .chat-foot { anchor-name: --chat-foot; }
+@supports (position-anchor: --a) { .key-hint { position-anchor: --chat-foot; left: anchor(center, 50%); bottom: anchor(top, calc(env(safe-area-inset-bottom) + 24px)); margin-bottom: 4px; } }
 @keyframes key-hint { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .key-hint { animation: none; } }
 

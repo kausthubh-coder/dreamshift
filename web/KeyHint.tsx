@@ -1,5 +1,5 @@
 // The shortcut hint pill (rules in keyhints.ts): a click with the mouse on a button with `data-hint` may show
-// "Next time: E to archive" for a moment, in the toast's place (below the toast when one shows). The first real
+// "Next time: E to archive" for a moment, right above the reply box. The first real
 // question card and the first done card name their key once ("An agent asks you something: 1 picks an answer").
 import { memo, useEffect, useState } from "react";
 import { Kbd } from './ui.tsx';
@@ -17,7 +17,7 @@ const storage = () => {
 
 const inField = (t: EventTarget | null) => isField(t) || isTyping();
 
-export const KeyHint = memo(function KeyHint({ below }: { below: boolean }) {
+export const KeyHint = memo(function KeyHint() {
   const tn = useTN();
   const tr = useT();
   const [hint, setHint] = useState<{ id: HintId; key: string; at: number; first?: FirstId } | null>(null);
@@ -66,7 +66,7 @@ export const KeyHint = memo(function KeyHint({ below }: { below: boolean }) {
 
   if (!hint) return null;
   return (
-    <div className={`key-hint${below ? " below" : ""}${hint.first ? " first" : ""}`} role="status" key={hint.at}>
+    <div className={`key-hint${hint.first ? " first" : ""}`} role="status" key={hint.at}>
       {hint.first
         ? tn("{lead} {key} {say}", { lead: tr(FIRST_SAY[hint.first].lead), key: <Kbd>{hint.key}</Kbd>, say: tr(FIRST_SAY[hint.first].say) })
         : tn("Next time: {key} {say}", { key: <Kbd>{hint.key}</Kbd>, say: tr(HINTS[hint.id].say) })}
