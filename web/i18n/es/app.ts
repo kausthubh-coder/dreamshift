@@ -819,6 +819,7 @@ export const ES_APP: Record<string, string> = {
   "Back to Bots": "Volver a Bots",
   "New chat": "Nuevo chat",
   "New Bot": "Nuevo Bot",
+  "A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.": "Un Bot es un compañero con un trabajo continuo: despierta por su cuenta y solo te pregunta cuando hace falta.",
   "Manage Bots": "Gestionar Bots",
   "No active Bots yet.": "Aún no hay Bots activos.",
   "No chat here matches “{q}”.": "Ningún chat coincide con «{q}».",

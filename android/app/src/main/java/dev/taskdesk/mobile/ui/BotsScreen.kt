@@ -196,7 +196,9 @@ fun BotsScreen(
                             if (filtered) {
                                 Empty(tr("No Bots match this filter."))
                             } else {
-                                Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                                Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(tr("A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must."), color = p.inkFaint, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                                    Spacer(Modifier.size(12.dp))
                                     androidx.compose.material3.OutlinedButton(onClick = { hire = true }, enabled = !offline) {
                                         Icon(Icons.Filled.Add, null)
                                         Spacer(Modifier.width(8.dp))

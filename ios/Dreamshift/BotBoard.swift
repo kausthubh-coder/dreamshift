@@ -331,8 +331,12 @@ struct BotsBoardView: View {
                     if isFiltered {
                         Text(tr("No Bots match this filter."))
                     } else {
-                        Button { showHire = true } label: { Label(tr("New Bot"), systemImage: "plus") }
-                            .buttonStyle(.bordered).disabled(store.offline)
+                        VStack(spacing: 14) {
+                            Text(tr("A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must."))
+                                .multilineTextAlignment(.center)
+                            Button { showHire = true } label: { Label(tr("New Bot"), systemImage: "plus") }
+                                .buttonStyle(.bordered).disabled(store.offline)
+                        }
                     }
                 }
                     .font(.subheadline).foregroundStyle(Palette.inkFaint).frame(maxWidth: .infinity).padding(.vertical, 40)
