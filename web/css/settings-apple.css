@@ -118,6 +118,7 @@
 .settings .pcard .pcard-pick > .acct-bars, .settings .pcard .pcard-pick > .acct-note { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 .settings .pcard .pcard-pick > .pcard-keys, .settings .pcard .acct-checked { display: none; }
 .settings .pcard .acct-note { font-size: var(--fs-xs); color: var(--ink-faint); text-align: right; }
+.settings .pcard.pcard-empty .acct-note { text-align: left; }
 .settings .pcard .ubar { gap: 3px; font-size: var(--fs-xs); }
 .settings .pcard .ubar-top > span:not(:first-child) { display: none; }
 .settings .pcard .ubar-top { flex-wrap: nowrap; }
