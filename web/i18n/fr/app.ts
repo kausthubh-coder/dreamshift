@@ -818,7 +818,7 @@ export const FR_APP: Record<string, string> = {
   "Back to Bots": "Retour aux Bots",
   "New chat": "Nouvelle discussion",
   "New Bot": "Nouveau Bot",
-  "A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.": "Un Bot est un équipier doté d’une mission permanente : il se réveille de lui-même et ne vous sollicite qu’en cas de besoin.",
+  "A Bot is a teammate with a standing job: it wakes up on its own and asks you only when it must.": "Un Bot est un équipier doté d’une mission permanente : il se réveille de lui-même et ne vous sollicite qu’en cas de besoin.",
   "Manage Bots": "Gérer les Bots",
   "No active Bots yet.": "Aucun Bot actif pour l’instant.",
   "No chat here matches “{q}”.": "Aucune discussion ici ne correspond à « {q} ».",
