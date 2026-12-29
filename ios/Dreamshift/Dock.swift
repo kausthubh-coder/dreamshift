@@ -419,8 +419,8 @@ struct DockAskCard: View {
     @ViewBuilder private func optionRow(_ idx: Int, _ item: Indexed<Option>) -> some View {
         let i = item.id
         let o = item.value
-        let first = idx == 0 && !rowsAbove
-        let recommended = first && !o.label.localizedCaseInsensitiveContains("recommend")
+        let first = !multi && idx == 0 && !rowsAbove // dark reads as picked, so not next to checkboxes
+        let recommended = idx == 0 && !rowsAbove && !o.label.localizedCaseInsensitiveContains("recommend")
         let n = numbered + idx + 1
         HStack(spacing: 4) {
             DockOption(label: o.label, description: o.description, primary: first, tag: recommended ? tr("Recommended") : nil,

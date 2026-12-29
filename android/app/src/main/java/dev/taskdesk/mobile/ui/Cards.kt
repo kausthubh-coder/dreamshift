@@ -348,7 +348,7 @@ private fun AskCard(card: ChatEvent, a: CardActions, runSecret: ((Int) -> Unit)?
             if (!paged) choices.forEachIndexed { k, (i, o) ->
                 if (n++ > 0) RowLine()
                 val on = i in ticked
-                val first = k == 0 && cmds == 0 && card.browser == null
+                val first = !multi && k == 0 && cmds == 0 && card.browser == null
                 val (label, rec) = recommended(o.label)
                 fun toggle() { ticked = if (on) ticked - i else (ticked + i).sorted() }
                 DecisionRow(
